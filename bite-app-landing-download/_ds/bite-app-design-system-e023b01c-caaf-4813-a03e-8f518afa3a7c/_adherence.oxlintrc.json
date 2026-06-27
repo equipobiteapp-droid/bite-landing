@@ -1,0 +1,400 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/feedback/**",
+              "components/forms/**",
+              "ui_kits/bite-app/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Anton|Archivo Black|Bevan|Inter|Oswald))/i]",
+        "message": "Font not provided by the design system. Available: Anton, Archivo Black, Bevan, Inter, Oswald."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|pill|dot|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: children, tone, pill, dot."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|red|yellow|blue|success|ink)$/]",
+        "message": "<Badge> tone must be one of 'neutral' | 'red' | 'yellow' | 'blue' | 'success' | 'ink'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|sticker|full|disabled|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: children, variant, size, sticker, full, disabled."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|accent|ink|ghost|knockout)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'accent' | 'ink' | 'ghost' | 'knockout'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|surface|pad|sticker|as|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: children, surface, pad, sticker, as."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='surface'] > Literal[value!=/^(?:paper|ink|newsprint|poster)$/]",
+        "message": "<Card> surface must be one of 'paper' | 'ink' | 'newsprint' | 'poster'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute[name.name='pad'] > Literal[value!=/^(?:none|sm|md|lg)$/]",
+        "message": "<Card> pad must be one of 'none' | 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|num|tone|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: children, num, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:red|yellow|ink|paper|muted)$/]",
+        "message": "<Eyebrow> tone must be one of 'red' | 'yellow' | 'ink' | 'paper' | 'muted'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|error|prefix|suffix|surface|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, hint, error, prefix, suffix, surface."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute[name.name='surface'] > Literal[value!=/^(?:paper|ink)$/]",
+        "message": "<Input> surface must be one of 'paper' | 'ink'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RatingStars'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|max|size|tone|interactive|onChange|showValue|key|ref|className|style|children)$/]",
+        "message": "<RatingStars> doesn't accept that prop. Declared props: value, max, size, tone, interactive, onChange, showValue."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RatingStars'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:yellow|red|ink|paper)$/]",
+        "message": "<RatingStars> tone must be one of 'yellow' | 'red' | 'ink' | 'paper'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SelectOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<SelectOption> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stamp'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|rotate|size|key|ref|className|style|children)$/]",
+        "message": "<Stamp> doesn't accept that prop. Declared props: children, tone, rotate, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stamp'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:red|yellow|ink|paper)$/]",
+        "message": "<Stamp> tone must be one of 'red' | 'yellow' | 'ink' | 'paper'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Stamp'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Stamp> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toast'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|title|tone|onClose|key|ref|className|style|children)$/]",
+        "message": "<Toast> doesn't accept that prop. Declared props: children, title, tone, onClose."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toast'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ink|red|yellow|success)$/]",
+        "message": "<Toast> tone must be one of 'ink' | 'red' | 'yellow' | 'success'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:checked|defaultChecked|onChange|tone|label|disabled|style|key|ref|className|style|children)$/]",
+        "message": "<Toggle> doesn't accept that prop. Declared props: checked, defaultChecked, onChange, tone, label, disabled, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toggle'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:red|ink|success)$/]",
+        "message": "<Toggle> tone must be one of 'red' | 'ink' | 'success'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Badge": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "RatingStars": {
+        "replaces": []
+      },
+      "SelectOption": {
+        "replaces": []
+      },
+      "Stamp": {
+        "replaces": []
+      },
+      "Toast": {
+        "replaces": []
+      },
+      "Toggle": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-2",
+      "--accent-pop",
+      "--alert",
+      "--bg-newsprint",
+      "--bg-page",
+      "--bg-paper",
+      "--bg-raised",
+      "--bg-surface",
+      "--blue",
+      "--blue-dark",
+      "--border-hair",
+      "--border-paper",
+      "--border-strong",
+      "--bw",
+      "--bw-fat",
+      "--bw-hair",
+      "--bw-stamp",
+      "--container",
+      "--container-narrow",
+      "--dur",
+      "--dur-fast",
+      "--dur-slow",
+      "--ease-out",
+      "--ease-pop",
+      "--ease-snap",
+      "--font-display",
+      "--font-mono",
+      "--font-sans",
+      "--font-tabloid",
+      "--fs-body",
+      "--fs-d1",
+      "--fs-d2",
+      "--fs-d3",
+      "--fs-eyebrow",
+      "--fs-giant",
+      "--fs-h1",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-lg",
+      "--fs-mega",
+      "--fs-sm",
+      "--fs-xs",
+      "--fw-black",
+      "--fw-bold",
+      "--fw-medium",
+      "--fw-regular",
+      "--fw-semi",
+      "--gutter",
+      "--info",
+      "--ink",
+      "--ink-100",
+      "--ink-200",
+      "--ink-300",
+      "--ink-500",
+      "--ink-600",
+      "--ink-700",
+      "--ink-800",
+      "--ink-900",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-stomp",
+      "--lh-tight",
+      "--ls-caps",
+      "--ls-eyebrow",
+      "--ls-normal",
+      "--ls-stomp",
+      "--ls-tight",
+      "--newsprint",
+      "--newsprint-ink",
+      "--paper",
+      "--radius-0",
+      "--radius-1",
+      "--radius-2",
+      "--radius-pill",
+      "--red",
+      "--red-dark",
+      "--red-tint",
+      "--shadow-card",
+      "--shadow-none",
+      "--shadow-pop",
+      "--shadow-sticker",
+      "--shadow-sticker-red",
+      "--shadow-sticker-sm",
+      "--sp-0",
+      "--sp-1",
+      "--sp-10",
+      "--sp-2",
+      "--sp-3",
+      "--sp-4",
+      "--sp-5",
+      "--sp-6",
+      "--sp-7",
+      "--sp-8",
+      "--sp-9",
+      "--success",
+      "--text-body",
+      "--text-muted",
+      "--text-on-paper",
+      "--text-on-red",
+      "--text-on-yellow",
+      "--text-strong",
+      "--warn",
+      "--yellow",
+      "--yellow-dark",
+      "--yellow-tint"
+    ],
+    "tokenKinds": {
+      "--red": "color",
+      "--yellow": "color",
+      "--ink": "color",
+      "--paper": "color",
+      "--blue": "color",
+      "--red-dark": "color",
+      "--red-tint": "color",
+      "--yellow-dark": "color",
+      "--yellow-tint": "color",
+      "--blue-dark": "color",
+      "--ink-900": "color",
+      "--ink-800": "color",
+      "--ink-700": "color",
+      "--ink-600": "color",
+      "--ink-500": "color",
+      "--ink-300": "color",
+      "--ink-200": "color",
+      "--ink-100": "color",
+      "--newsprint": "color",
+      "--newsprint-ink": "color",
+      "--bg-page": "color",
+      "--bg-surface": "color",
+      "--bg-raised": "color",
+      "--bg-paper": "color",
+      "--bg-newsprint": "color",
+      "--text-strong": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-on-paper": "font",
+      "--text-on-red": "font",
+      "--text-on-yellow": "font",
+      "--accent": "color",
+      "--accent-2": "color",
+      "--accent-pop": "color",
+      "--border-strong": "color",
+      "--border-hair": "color",
+      "--border-paper": "color",
+      "--alert": "color",
+      "--warn": "color",
+      "--info": "color",
+      "--success": "color",
+      "--font-display": "font",
+      "--font-tabloid": "font",
+      "--font-sans": "font",
+      "--font-mono": "font",
+      "--fw-regular": "font",
+      "--fw-medium": "font",
+      "--fw-semi": "font",
+      "--fw-bold": "font",
+      "--fw-black": "font",
+      "--fs-mega": "font",
+      "--fs-giant": "font",
+      "--fs-d1": "font",
+      "--fs-d2": "font",
+      "--fs-d3": "font",
+      "--fs-h1": "font",
+      "--fs-h2": "font",
+      "--fs-h3": "font",
+      "--fs-lg": "font",
+      "--fs-body": "font",
+      "--fs-sm": "font",
+      "--fs-xs": "font",
+      "--fs-eyebrow": "font",
+      "--lh-stomp": "font",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font",
+      "--ls-stomp": "font",
+      "--ls-tight": "font",
+      "--ls-normal": "font",
+      "--ls-eyebrow": "font",
+      "--ls-caps": "font",
+      "--sp-0": "spacing",
+      "--sp-1": "spacing",
+      "--sp-2": "spacing",
+      "--sp-3": "spacing",
+      "--sp-4": "spacing",
+      "--sp-5": "spacing",
+      "--sp-6": "spacing",
+      "--sp-7": "spacing",
+      "--sp-8": "spacing",
+      "--sp-9": "spacing",
+      "--sp-10": "spacing",
+      "--radius-0": "radius",
+      "--radius-1": "radius",
+      "--radius-2": "radius",
+      "--radius-pill": "radius",
+      "--bw-hair": "spacing",
+      "--bw": "spacing",
+      "--bw-fat": "spacing",
+      "--bw-stamp": "spacing",
+      "--shadow-none": "shadow",
+      "--shadow-sticker": "shadow",
+      "--shadow-sticker-red": "shadow",
+      "--shadow-sticker-sm": "shadow",
+      "--shadow-card": "shadow",
+      "--shadow-pop": "shadow",
+      "--ease-snap": "other",
+      "--ease-out": "other",
+      "--ease-pop": "other",
+      "--dur-fast": "other",
+      "--dur": "other",
+      "--dur-slow": "other",
+      "--container": "spacing",
+      "--container-narrow": "spacing",
+      "--gutter": "spacing"
+    },
+    "fontFamilies": [
+      "Anton",
+      "Archivo Black",
+      "Bevan",
+      "Inter",
+      "Oswald"
+    ]
+  }
+}

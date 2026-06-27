@@ -1,0 +1,62 @@
+/* ============================================================
+   BITE APP · COLOR
+   Núcleo: rojo, amarillo, blanco, negro. Azul = comodín.
+   Regla de oro: nunca los colores al mismo peso.
+   ============================================================ */
+:root {
+  /* —— Core palette (raw) —— */
+  --red:    #E63016;  /* Rojo Alerta   · urgencia, titular, impacto */
+  --yellow: #FFC400;  /* Amarillo Energía · acento, tipografía gigante */
+  --ink:    #141414;  /* Negro Tinta   · estructura, cuerpo */
+  --paper:  #FFFFFF;  /* Blanco Papel  · respiro editorial */
+  --blue:   #1A37D6;  /* Azul Remix    · comodín de campaña pop */
+
+  /* —— Tints / shades (derived, harmonic) —— */
+  --red-dark:    #B91E0C;  /* pressed / hover-dark on red */
+  --red-tint:    #FBE3DE;  /* faint red wash on paper */
+  --yellow-dark: #E0A800;  /* pressed on yellow */
+  --yellow-tint: #FFF3CC;  /* faint yellow wash */
+  --blue-dark:   #1228A6;
+
+  /* —— Neutral / ink ramp —— */
+  --ink-900: #0B0B0B;  /* deepest, full-bleed bg */
+  --ink-800: #141414;  /* Negro Tinta */
+  --ink-700: #262626;  /* raised surface on dark */
+  --ink-600: #3A3A3A;  /* hairline / divider on dark */
+  --ink-500: #6B6B6B;  /* muted text */
+  --ink-300: #B7B5B0;  /* disabled, captions on dark */
+  --ink-200: #E4E1DB;  /* divider on paper */
+  --ink-100: #F4F1EB;  /* off-white paper, newsprint */
+
+  /* —— Newsprint warm paper (the "viejo" side) —— */
+  --newsprint:    #F4EFE3;
+  --newsprint-ink:#1A1712;
+
+  /* —— Semantic aliases —— */
+  --bg-page:       var(--ink-900);
+  --bg-surface:    var(--ink-800);
+  --bg-raised:     var(--ink-700);
+  --bg-paper:      var(--paper);
+  --bg-newsprint:  var(--newsprint);
+
+  --text-strong:   var(--paper);
+  --text-body:     var(--ink-200);
+  --text-muted:    var(--ink-500);
+  --text-on-paper: var(--ink-800);
+  --text-on-red:   var(--paper);
+  --text-on-yellow:var(--ink-900);
+
+  --accent:        var(--red);
+  --accent-2:      var(--yellow);
+  --accent-pop:    var(--blue);
+
+  --border-strong: var(--ink-900);   /* brutalist hard outline */
+  --border-hair:   var(--ink-600);
+  --border-paper:  var(--ink-200);
+
+  /* Status (kept inside the brand palette) */
+  --alert:   var(--red);
+  --warn:    var(--yellow);
+  --info:    var(--blue);
+  --success: #1E8E4B;
+}
