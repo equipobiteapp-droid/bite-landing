@@ -1,0 +1,18 @@
+/* ============================================================
+   BITE APP · FONTS
+   ------------------------------------------------------------
+   The real brand stack is Druk (Voz 1 display) + a condensed
+   newspaper serif (Voz 2) + Helvetica/Neue Haas (Voz 3).
+   None of those are freely licensed, so the system ships with
+   the closest free Google Fonts substitutes:
+
+     Druk            -> Anton        (brutal condensed display)
+     Newspaper serif -> Bevan        (heavy slab masthead)
+     Helvetica       -> Inter        (already listed as an
+                                       approved alt in the book)
+
+   Swap the @import + @font-face family names below when the
+   licensed binaries are dropped into /assets/fonts.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bevan:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
