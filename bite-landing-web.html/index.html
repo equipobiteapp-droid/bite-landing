@@ -1,23 +1,653 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!DOCTYPE html>
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta http-equiv="refresh" content="0; url='Bite App Landing.dc.html'"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/styles.css">
+  <script src="_ds/bite-app-design-system-e023b01c-caaf-4813-a03e-8f518afa3a7c/_ds_bundle.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; background: #141414; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+    *, *::before, *::after { box-sizing: border-box; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; }
+    [data-reveal] { transition: opacity 700ms cubic-bezier(.2,.8,.2,1), transform 700ms cubic-bezier(.2,.8,.2,1); }
+    @keyframes bite-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes bite-spin   { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    /* sticky-nav offset for anchored sections */
+    section[id], div[id] { scroll-margin-top: 88px; }
+    @media (max-width: 880px) {
+      .bite-nav-links { display: none !important; }
+      .bite-nav-cta   { display: none !important; }
+      .bite-nav-burger { display: inline-flex !important; }
+      .bite-nav-mobile { display: block !important; }
+    }
+  </style>
+</helmet>
+
+<main style="background:#141414;color:#fff;overflow-x:hidden;">
+
+  <!-- ============ NAV ============ -->
+  <nav style="position:sticky;top:0;z-index:50;background:#141414;border-bottom:1px solid #1f1f1f;">
+    <div style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" style="display:flex;align-items:center;gap:10px;flex:none;">
+        <img src="assets/biteapp-logo-tight.png" alt="Bite App" style="height:52px;width:auto;display:block;" />
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="bite-nav-links" style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:32px;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;">
+        <li><a href="#video"  onClick="{{ navClose }}" style="color:#fff;text-decoration:none;transition:color 120ms;padding:6px 0;" style-hover="color:#E63016;">Cómo funciona</a></li>
+        <li><a href="#dolores" onClick="{{ navClose }}" style="color:#fff;text-decoration:none;transition:color 120ms;padding:6px 0;" style-hover="color:#E63016;">¿Te suena?</a></li>
+        <li><a href="#nichos"  onClick="{{ navClose }}" style="color:#fff;text-decoration:none;transition:color 120ms;padding:6px 0;" style-hover="color:#E63016;">Negocios</a></li>
+        <li><a href="#pricing" onClick="{{ navClose }}" style="color:#fff;text-decoration:none;transition:color 120ms;padding:6px 0;" style-hover="color:#E63016;">Pricing</a></li>
+        <li><a href="#demo"    onClick="{{ navClose }}" style="color:#fff;text-decoration:none;transition:color 120ms;padding:6px 0;" style-hover="color:#E63016;">Demo</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <div class="bite-nav-cta" style="flex:none;">
+        <a href="#demo" onClick="{{ navClose }}" style="text-decoration:none;">
+          <x-import component-from-global-scope="BiteAppDesignSystem_e023b0.Button" variant="primary" size="md" sticker="{{ true }}" hint-size="auto,42px">Agenda una demo</x-import>
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button type="button" class="bite-nav-burger" onClick="{{ navToggle }}" aria-label="Abrir menú" aria-expanded="{{ mobileNavOpen }}" style="display:none;background:transparent;border:2px solid #fff;width:44px;height:44px;cursor:pointer;flex:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;">
+        <span aria-hidden="true" style="display:block;width:18px;height:2px;background:#fff;transition:transform 180ms, opacity 180ms;transform:{{ burgerTopT }};"></span>
+        <span aria-hidden="true" style="display:block;width:18px;height:2px;background:#fff;opacity:{{ burgerMidO }};transition:opacity 180ms;"></span>
+        <span aria-hidden="true" style="display:block;width:18px;height:2px;background:#fff;transition:transform 180ms;transform:{{ burgerBotT }};"></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="bite-nav-mobile" aria-hidden="{{ mobileNavClosed }}" style="display:none;background:#0B0B0B;border-top:1px solid #262626;max-height:{{ mobileNavMaxH }};overflow:hidden;transition:max-height 280ms cubic-bezier(.2,.8,.2,1);">
+      <ul style="list-style:none;margin:0;padding:8px 0;display:flex;flex-direction:column;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;">
+        <li><a href="#video"   onClick="{{ navClose }}" style="display:block;color:#fff;text-decoration:none;padding:18px 32px;border-bottom:1px solid #1f1f1f;" style-hover="color:#E63016;background:#141414;">Cómo funciona</a></li>
+        <li><a href="#dolores" onClick="{{ navClose }}" style="display:block;color:#fff;text-decoration:none;padding:18px 32px;border-bottom:1px solid #1f1f1f;" style-hover="color:#E63016;background:#141414;">¿Te suena?</a></li>
+        <li><a href="#nichos"  onClick="{{ navClose }}" style="display:block;color:#fff;text-decoration:none;padding:18px 32px;border-bottom:1px solid #1f1f1f;" style-hover="color:#E63016;background:#141414;">Negocios</a></li>
+        <li><a href="#pricing" onClick="{{ navClose }}" style="display:block;color:#fff;text-decoration:none;padding:18px 32px;border-bottom:1px solid #1f1f1f;" style-hover="color:#E63016;background:#141414;">Pricing</a></li>
+        <li><a href="#demo"    onClick="{{ navClose }}" style="display:block;color:#E63016;text-decoration:none;padding:18px 32px;font-weight:800;" style-hover="background:#141414;">Agenda una demo →</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" style="background:#141414;position:relative;overflow:hidden;min-height:780px;display:flex;align-items:center;padding:96px 32px 80px;">
+    <!-- giant ghost numeral -->
+    <div aria-hidden="true" style="position:absolute;right:-60px;top:-60px;font-family:'Anton',sans-serif;font-size:540px;line-height:0.8;color:#1A1A1A;letter-spacing:-0.04em;pointer-events:none;user-select:none;">01</div>
+
+    <div style="max-width:1280px;margin:0 auto;position:relative;width:100%;">
+      <h1 data-reveal aria-live="polite" style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#fff;font-size:clamp(40px,6.6vw,108px);line-height:0.94;letter-spacing:-0.015em;margin:0 0 22px;min-height:2.6em;display:block;">
+        <span key="{{ heroPhraseIndex }}" style="display:inline-block;opacity:{{ heroPhraseOpacity }};transform:translateY({{ heroPhraseY }});transition:opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1);text-wrap:balance;">{{ heroPhrase }}</span>
+      </h1>
+
+      <p data-reveal style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#E63016;font-size:clamp(20px,3vw,40px);line-height:1.04;letter-spacing:-0.005em;max-width:1100px;margin:0 0 36px;text-wrap:balance;">
+        El QR en tu mesa lo cambia todo.
+      </p>
+
+<div data-reveal style="max-width:560px;width:100%;">
+        <sc-if value="{{ heroStepEmail }}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{ heroOpenOptions }}" style="background:#E63016;color:#fff;border:2px solid #E63016;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(20px,1.9vw,26px);letter-spacing:0;padding:18px 30px;cursor:pointer;white-space:nowrap;box-shadow:4px 4px 0 #141414;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms cubic-bezier(.2,.8,.2,1), background 120ms;" style-hover="background:#B91E0C;border-color:#B91E0C;" style-active="transform:translate(2px,2px);box-shadow:none;">Quiero conocer Bite →</button>
+        </sc-if>
+
+        <sc-if value="{{ heroStepOptions }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#0B0B0B;border:2px solid #E63016;box-shadow:4px 4px 0 #141414;padding:28px 28px 22px;display:flex;flex-direction:column;gap:18px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+              <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#FFC400;font-size:clamp(22px,2.4vw,32px);line-height:0.95;letter-spacing:-0.005em;margin:0;">¿En qué podemos ayudarte?</h3>
+              <button type="button" onClick="{{ heroOptionsBack }}" aria-label="Volver" style="background:transparent;border:0;color:#B7B5B0;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px;flex:none;">← Volver</button>
+            </div>
+            <div style="display:flex;flex-direction:column;">
+              <a href="#" onClick="{{ heroIntentContratar }}" style="display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #262626;color:#fff;text-decoration:none;transition:padding-left 160ms cubic-bezier(.2,.8,.2,1), background 160ms;" style-hover="padding-left:6px;background:#141414;">
+                <span style="display:flex;flex-direction:column;gap:4px;">
+                  <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#fff;">Quiero contratar Bite App</span>
+                  <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:#8A8784;">Busco implementar el sistema en mi local.</span>
+                </span>
+                <span style="font-family:'Anton',sans-serif;font-size:24px;color:#E63016;flex:none;">→</span>
+              </a>
+              <a href="#" onClick="{{ heroIntentMirando }}" style="display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #262626;color:#fff;text-decoration:none;transition:padding-left 160ms cubic-bezier(.2,.8,.2,1), background 160ms;" style-hover="padding-left:6px;background:#141414;">
+                <span style="display:flex;flex-direction:column;gap:4px;">
+                  <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#fff;">Solo estoy mirando</span>
+                  <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:#8A8784;">Quiero entender cómo funciona primero.</span>
+                </span>
+                <span style="font-family:'Anton',sans-serif;font-size:24px;color:#E63016;flex:none;">→</span>
+              </a>
+              <a href="#" onClick="{{ heroIntentCliente }}" style="display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid #262626;border-bottom:1px solid #262626;color:#fff;text-decoration:none;transition:padding-left 160ms cubic-bezier(.2,.8,.2,1), background 160ms;" style-hover="padding-left:6px;background:#141414;">
+                <span style="display:flex;flex-direction:column;gap:4px;">
+                  <span style="font-family:'Inter',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#fff;">Ya soy cliente</span>
+                  <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:#8A8784;">Necesito soporte o acceder a mi cuenta.</span>
+                </span>
+                <span style="font-family:'Anton',sans-serif;font-size:24px;color:#E63016;flex:none;">→</span>
+              </a>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RED TICKER ============ -->
+  <div style="background:#E63016;overflow:hidden;height:60px;display:flex;align-items:center;border-top:2px solid #141414;border-bottom:2px solid #141414;">
+    <div style="display:flex;width:max-content;animation:bite-ticker 42s linear infinite;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:-0.005em;color:#141414;white-space:nowrap;">
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+    </div>
+  </div>
+
+  <!-- ============ VIDEO ============ -->
+  <section id="video" style="background:#141414;padding:120px 32px 100px;border-top:1px solid #1f1f1f;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <h2 data-reveal style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#fff;font-size:clamp(40px,6.4vw,96px);line-height:0.9;letter-spacing:-0.02em;margin:0 0 18px;text-wrap:balance;">
+        Ve cómo funciona en 2 minutos.
+      </h2>
+      <p data-reveal style="font-family:'Inter',sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:#B7B5B0;margin:0 0 56px;max-width:680px;font-weight:400;">
+        Sin vendedores. Sin presentaciones largas. Solo el sistema en acción.
+      </p>
+
+      <div data-reveal style="position:relative;width:100%;aspect-ratio:16/9;background:#1a1a1a;border:2px solid #E63016;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;">
+        <div aria-hidden="true" style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, transparent 0 22px, rgba(255,255,255,0.018) 22px 23px);pointer-events:none;"></div>
+        <div style="width:clamp(72px,8vw,112px);height:clamp(72px,8vw,112px);border:3px solid #E63016;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(230,48,22,0.06);position:relative;">
+          <svg viewBox="0 0 24 24" width="48%" height="48%" aria-hidden="true" style="margin-left:8%;">
+            <polygon points="6,4 20,12 6,20" fill="#E63016" />
+          </svg>
+        </div>
+        <span style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:0.005em;color:#5A5651;text-align:center;padding:0 24px;">Video disponible próximamente</span>
+      </div>
+
+      <div data-reveal style="margin-top:36px;display:flex;justify-content:flex-start;">
+        <a href="#" style="text-decoration:none;display:inline-flex;align-items:center;gap:0;background:#E63016;color:#fff;border:2px solid #E63016;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(18px,1.6vw,22px);padding:16px 26px;letter-spacing:0.005em;box-shadow:4px 4px 0 #0B0B0B;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms cubic-bezier(.2,.8,.2,1), background 120ms;" style-hover="background:#B91E0C;border-color:#B91E0C;" style-active="transform:translate(2px,2px);box-shadow:none;">Ver demo en video →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAIN POINTS ============ -->
+  <section id="dolores" style="background:#141414;padding:120px 32px 96px;">
+    <div style="max-width:1280px;margin:0 auto;">
+<h2 data-reveal style="font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;color:#E63016;font-size:clamp(48px,8vw,128px);line-height:0.88;letter-spacing:-0.02em;margin:0 0 72px;max-width:1100px;">
+        ¿Te suena familiar?
+      </h2>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;">
+        <article data-reveal style="background:#0B0B0B;border:2px solid #262626;padding:36px 32px 40px;display:flex;flex-direction:column;gap:24px;min-height:380px;position:relative;">
+          <span style="font-family:'Anton',sans-serif;font-size:120px;line-height:0.86;color:#E63016;letter-spacing:-0.04em;">01</span>
+          <p style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:30px;line-height:0.98;color:#fff;margin:0;letter-spacing:-0.01em;">Mesas que esperan.<br>Clientes que se van.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#B7B5B0;margin:auto 0 0;">Tu cliente ya decidió comer. El problema es que tu sistema todavía no está listo para venderle. Cinco minutos esperando un menú o un garzón pueden convertirse en una mesa vacía, una venta perdida y un cliente que no vuelve.</p>
+        </article>
+
+        <article data-reveal style="background:#0B0B0B;border:2px solid #262626;padding:36px 32px 40px;display:flex;flex-direction:column;gap:24px;min-height:380px;position:relative;">
+          <span style="font-family:'Anton',sans-serif;font-size:120px;line-height:0.86;color:#E63016;letter-spacing:-0.04em;">02</span>
+          <p style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:30px;line-height:0.98;color:#fff;margin:0;letter-spacing:-0.01em;">Menos espera.<br>Más ventas.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#B7B5B0;margin:auto 0 0;">Cada minuto que un cliente espera para pedir, pedir otra ronda o pedir el postre, es dinero que deja de entrar. No es que tus clientes consuman menos. Es que tu operación no alcanza a venderles más.</p>
+        </article>
+
+        <article data-reveal style="background:#0B0B0B;border:2px solid #262626;padding:36px 32px 40px;display:flex;flex-direction:column;gap:24px;min-height:380px;position:relative;">
+          <span style="font-family:'Anton',sans-serif;font-size:120px;line-height:0.86;color:#E63016;letter-spacing:-0.04em;">03</span>
+          <p style="font-family:'Anton',sans-serif;text-transform:uppercase;font-size:30px;line-height:0.98;color:#fff;margin:0;letter-spacing:-0.01em;">El problema no es tu comida.<br>Es el servicio.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#B7B5B0;margin:auto 0 0;">La mayoría de las malas reseñas no hablan del sabor. Hablan de la demora, de la espera y de una experiencia frustrante. Puedes tener una cocina impecable y aun así perder clientes por un sistema que quedó en el pasado.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RED TICKER 2 ============ -->
+  <div style="background:#E63016;overflow:hidden;height:60px;display:flex;align-items:center;border-top:2px solid #141414;border-bottom:2px solid #141414;">
+    <div style="display:flex;width:max-content;animation:bite-ticker 42s linear infinite;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:-0.005em;color:#141414;white-space:nowrap;">
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+    </div>
+  </div>
+
+  <!-- ============ NICHOS ============ -->
+  <section id="nichos" style="background:#FFFFFF;color:#141414;padding:120px 32px;border-top:2px solid #141414;">
+    <div style="max-width:1280px;margin:0 auto;">
+      <h2 data-reveal style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#141414;font-size:clamp(56px,9vw,148px);line-height:0.86;letter-spacing:-0.025em;margin:0 0 18px;text-wrap:balance;">
+        ¿Cuál es tu negocio?
+      </h2>
+      <p data-reveal style="font-family:'Inter',sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:#5A5651;margin:0 0 56px;max-width:680px;font-weight:400;">
+        Bite funciona para cualquier restorán con servicio de mesa.
+      </p>
+
+      <!-- Tabs row -->
+      <div data-reveal style="display:flex;align-items:stretch;gap:0;border-top:2px solid #141414;border-bottom:2px solid #141414;margin-bottom:56px;overflow-x:auto;">
+        <button type="button" onClick="{{ nichoSetRestoran }}" aria-pressed="{{ nichoIsRestoran }}" style="{{ nichoBtnRestoran }}">Restorán</button>
+        <button type="button" onClick="{{ nichoSetBar }}" aria-pressed="{{ nichoIsBar }}" style="{{ nichoBtnBar }}">Bar</button>
+        <button type="button" onClick="{{ nichoSetCerveceria }}" aria-pressed="{{ nichoIsCerveceria }}" style="{{ nichoBtnCerveceria }}">Cervecería</button>
+        <button type="button" onClick="{{ nichoSetCafeteria }}" aria-pressed="{{ nichoIsCafeteria }}" style="{{ nichoBtnCafeteria }}">Cafetería</button>
+        <button type="button" onClick="{{ nichoSetCowork }}" aria-pressed="{{ nichoIsCowork }}" style="{{ nichoBtnCowork }}">Cowork</button>
+      </div>
+
+      <!-- Content -->
+      <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px;min-height:280px;">
+        <button type="button" onClick="{{ nichoPrev }}" aria-label="Anterior" style="background:#141414;color:#fff;border:2px solid #141414;width:56px;height:56px;font-family:'Anton','Archivo Black',sans-serif;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 120ms;flex:none;" style-hover="background:#E63016;border-color:#E63016;">←</button>
+
+        <div style="display:flex;flex-direction:column;gap:18px;min-width:0;">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#E63016;">Nicho {{ nichoIndexLabel }} / 5</span>
+          <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#141414;font-size:clamp(48px,7vw,108px);line-height:0.88;letter-spacing:-0.025em;margin:0;">{{ nichoTitle }}</h3>
+          <p style="font-family:'Inter',sans-serif;font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:#141414;margin:0;max-width:760px;font-weight:500;">{{ nichoBody }}</p>
+          <sc-if value="{{ nichoHasFootnote }}" hint-placeholder-val="{{ false }}">
+            <p style="font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:#8A8784;margin:4px 0 0;max-width:760px;font-weight:400;font-style:italic;">{{ nichoFootnote }}</p>
+          </sc-if>
+        </div>
+
+        <button type="button" onClick="{{ nichoNext }}" aria-label="Siguiente" style="background:#141414;color:#fff;border:2px solid #141414;width:56px;height:56px;font-family:'Anton','Archivo Black',sans-serif;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 120ms;flex:none;" style-hover="background:#E63016;border-color:#E63016;">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" style="background:#FFFFFF;color:#141414;padding:120px 32px;border-top:2px solid #141414;">
+    <div style="max-width:1280px;margin:0 auto;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:72px;">
+        <div>
+          <h2 data-reveal style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;color:#141414;font-size:clamp(64px,11vw,180px);line-height:0.84;letter-spacing:-0.03em;margin:0 0 12px;">
+            Planes<span style="color:#E63016;">.</span>
+          </h2>
+          <p data-reveal style="font-family:'Inter',sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:#5A5651;margin:0;max-width:680px;font-weight:400;">
+            Sin letra chica. Sin permanencia mínima.
+          </p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:stretch;">
+
+        <!-- STARTER -->
+        <article data-reveal style="background:#FFFFFF;border:2px solid #141414;padding:36px 32px;display:flex;flex-direction:column;gap:24px;position:relative;transition:transform 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms;" style-hover="transform:translate(-2px,-2px);box-shadow:6px 6px 0 #141414;">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#E63016;">Plan 01</span>
+          <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(40px,4vw,56px);line-height:0.92;letter-spacing:-0.015em;color:#141414;margin:0;">Starter</h3>
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span style="font-family:'Anton','Archivo Black',sans-serif;font-size:clamp(56px,6vw,80px);line-height:1;color:#141414;letter-spacing:-0.02em;">$$$</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#5A5651;text-transform:uppercase;letter-spacing:0.08em;">/ mes</span>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-family:'Inter',sans-serif;font-size:15px;color:#141414;line-height:1.5;border-top:1px solid #E4E1DB;padding-top:24px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Hasta 10 mesas</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Menú digital ilimitado</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Soporte por email</span></li>
+          </ul>
+          <a href="#demo" style="margin-top:auto;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:#141414;color:#fff;border:2px solid #141414;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:18px;letter-spacing:0;padding:16px 22px;box-shadow:4px 4px 0 #E63016;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms, background 120ms;" style-hover="background:#0B0B0B;" style-active="transform:translate(2px,2px);box-shadow:none;">Quiero este plan →</a>
+        </article>
+
+        <!-- PRO -->
+        <article data-reveal style="background:#141414;border:2px solid #141414;padding:36px 32px;display:flex;flex-direction:column;gap:24px;position:relative;color:#fff;transition:transform 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms;" style-hover="transform:translate(-2px,-2px);box-shadow:6px 6px 0 #E63016;">
+          <div style="position:absolute;top:-14px;right:24px;background:#FFC400;color:#141414;font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;padding:6px 12px;border:2px solid #141414;box-shadow:3px 3px 0 #141414;">★ Recomendado</div>
+          <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#FFC400;">Plan 02</span>
+          <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(40px,4vw,56px);line-height:0.92;letter-spacing:-0.015em;color:#fff;margin:0;">Pro</h3>
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span style="font-family:'Anton','Archivo Black',sans-serif;font-size:clamp(56px,6vw,80px);line-height:1;color:#fff;letter-spacing:-0.02em;">$$$</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#B7B5B0;text-transform:uppercase;letter-spacing:0.08em;">/ mes</span>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-family:'Inter',sans-serif;font-size:15px;color:#E4E1DB;line-height:1.5;border-top:1px solid #262626;padding-top:24px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#FFC400;font-weight:900;flex:none;">→</span><span>Hasta 40 mesas</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#FFC400;font-weight:900;flex:none;">→</span><span>Panel de métricas en tiempo real</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#FFC400;font-weight:900;flex:none;">→</span><span>Integración con tu sistema POS</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#FFC400;font-weight:900;flex:none;">→</span><span>Soporte prioritario</span></li>
+          </ul>
+          <a href="#demo" style="margin-top:auto;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:#E63016;color:#fff;border:2px solid #E63016;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:18px;letter-spacing:0;padding:16px 22px;box-shadow:4px 4px 0 #FFC400;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms, background 120ms;" style-hover="background:#B91E0C;border-color:#B91E0C;" style-active="transform:translate(2px,2px);box-shadow:none;">Quiero este plan →</a>
+        </article>
+
+        <!-- ENTERPRISE -->
+        <article data-reveal style="background:#FFFFFF;border:2px solid #141414;padding:36px 32px;display:flex;flex-direction:column;gap:24px;position:relative;transition:transform 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms;" style-hover="transform:translate(-2px,-2px);box-shadow:6px 6px 0 #141414;">
+          <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#E63016;">Plan 03</span>
+          <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(40px,4vw,56px);line-height:0.92;letter-spacing:-0.015em;color:#141414;margin:0;">Enterprise</h3>
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span style="font-family:'Anton','Archivo Black',sans-serif;font-size:clamp(56px,6vw,80px);line-height:1;color:#141414;letter-spacing:-0.02em;">$$$</span>
+            <span style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#5A5651;text-transform:uppercase;letter-spacing:0.08em;">/ mes</span>
+          </div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-family:'Inter',sans-serif;font-size:15px;color:#141414;line-height:1.5;border-top:1px solid #E4E1DB;padding-top:24px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Mesas ilimitadas, múltiples locales</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Onboarding y capacitación en sitio</span></li>
+            <li style="display:flex;gap:12px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Soporte 24/7 con gerente dedicado</span></li>
+          </ul>
+          <a href="#demo" style="margin-top:auto;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:#141414;color:#fff;border:2px solid #141414;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:18px;letter-spacing:0;padding:16px 22px;box-shadow:4px 4px 0 #E63016;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms, background 120ms;" style-hover="background:#0B0B0B;" style-active="transform:translate(2px,2px);box-shadow:none;">Quiero este plan →</a>
+        </article>
+
+      </div>
+
+      <p data-reveal style="text-align:center;margin:64px auto 0;font-family:'Inter',sans-serif;font-size:15px;color:#5A5651;max-width:640px;line-height:1.55;">
+        ¿No sabes cuál es el tuyo? <a href="#demo" style="color:#141414;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;">Agenda una demo y te ayudamos a elegir</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RED TICKER 3 ============ -->
+  <div style="background:#E63016;overflow:hidden;height:60px;display:flex;align-items:center;border-top:2px solid #141414;border-bottom:2px solid #141414;">
+    <div style="display:flex;width:max-content;animation:bite-ticker 42s linear infinite;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:-0.005em;color:#141414;white-space:nowrap;">
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+      <span style="padding:0 28px;">El "ya voy" del garzón fue declarado extinto</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Pide desde la mesa</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Sin esperas</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Más rondas por hora</span><span style="padding:0 28px;">·</span><span style="padding:0 28px;">Cero errores de comanda</span><span style="padding:0 28px;">·</span>
+    </div>
+  </div>
+
+  <!-- ============ FORM ============ -->
+  <section id="demo" style="background:#141414;padding:120px 32px;position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;left:-40px;bottom:-120px;font-family:'Anton',sans-serif;font-size:520px;line-height:0.8;color:#1A1A1A;letter-spacing:-0.04em;pointer-events:none;user-select:none;">05</div>
+
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:80px;align-items:start;position:relative;">
+
+      <div>
+<h2 data-reveal style="font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;color:#fff;font-size:clamp(48px,6.6vw,108px);line-height:0.88;letter-spacing:-0.02em;margin:0 0 28px;text-wrap:balance;">
+          ¿Tu restorán está listo para el <span style="color:#E63016;">siguiente nivel?</span>
+        </h2>
+
+        <p data-reveal style="font-family:'Inter',sans-serif;font-weight:500;color:#FFC400;font-size:clamp(16px,1.4vw,20px);line-height:1.45;letter-spacing:0;margin:0 0 40px;max-width:560px;">
+          Agenda una demo y ve en 20 minutos cómo funciona Bite App en un restorán real.
+        </p>
+
+        <ul data-reveal style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;font-family:'Inter',sans-serif;font-size:16px;color:#E4E1DB;max-width:560px;line-height:1.5;">
+          <li style="display:flex;gap:14px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Instalación completa: QR en mesas y menú digital armado por nuestro equipo.</span></li>
+          <li style="display:flex;gap:14px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Métricas de venta en tiempo real, desde el primer día.</span></li>
+          <li style="display:flex;gap:14px;align-items:flex-start;"><span style="color:#E63016;font-weight:900;flex:none;">→</span><span>Soporte 24/7. Siempre hay alguien del equipo Bite disponible.</span></li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <!-- Success -->
+          <div style="background:#FFC400;color:#141414;padding:48px 40px;border:2px solid #141414;box-shadow:4px 4px 0 #0B0B0B;display:flex;flex-direction:column;gap:20px;">
+            <h3 style="font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:0.92;margin:0;letter-spacing:-0.01em;">
+              Listo. Te contactamos antes de 24 horas hábiles.
+            </h3>
+            <button type="button" onClick="{{ reset }}" style="align-self:flex-start;background:transparent;border:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;cursor:pointer;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;padding:4px 0;color:#141414;">← Enviar otro</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}" style="background:#0B0B0B;border:2px solid #262626;padding:40px 36px;display:flex;flex-direction:column;gap:22px;box-shadow:4px 4px 0 #E63016;">
+            <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#FFC400;">★ Reserva tu demo</span>
+
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="background:rgba(230,48,22,0.08);border:2px solid #E63016;color:#E63016;padding:14px 16px;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:18px;line-height:1.1;letter-spacing:0;">
+                Algo falló. Escríbenos directo a <a href="mailto:equipo.biteapp@gmail.com" style="color:#E63016;text-decoration:underline;">equipo.biteapp@gmail.com</a>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#B7B5B0;">Nombre</label>
+              <input type="text" name="nombre" required="{{ true }}" placeholder="Quién manda" style="background:#141414;border:2px solid #262626;color:#fff;padding:14px 14px;font-family:Inter,sans-serif;font-size:15px;outline:none;border-radius:3px;" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#B7B5B0;">Restorán</label>
+              <input type="text" name="restoran" required="{{ true }}" placeholder="Bar Segreta · Barrio Italia" style="background:#141414;border:2px solid #262626;color:#fff;padding:14px 14px;font-family:Inter,sans-serif;font-size:15px;outline:none;border-radius:3px;" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#B7B5B0;">WhatsApp o Email</label>
+              <input type="text" name="contacto" required="{{ true }}" placeholder="+56 9 · o · hola@tulocal.cl" style="background:#141414;border:2px solid #262626;color:#fff;padding:14px 14px;font-family:Inter,sans-serif;font-size:15px;outline:none;border-radius:3px;" />
+            </div>
+
+            <button type="submit" disabled="{{ submitting }}" style="margin-top:8px;background:#E63016;color:#fff;border:2px solid #E63016;font-family:Inter,sans-serif;font-weight:800;font-size:16px;letter-spacing:0.04em;text-transform:uppercase;padding:18px 24px;cursor:pointer;border-radius:3px;box-shadow:4px 4px 0 #141414;transition:transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms cubic-bezier(.2,.8,.2,1), background 120ms;" style-hover="background:#B91E0C;" style-active="transform:translate(2px,2px);box-shadow:none;">{{ submitLabel }}</button>
+
+            <p style="font-family:'Inter',sans-serif;font-size:12px;color:#6B6B6B;margin:0;text-align:center;">Te contactamos antes de 24 horas hábiles. Sin spam.</p>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#141414;color:#B7B5B0;padding:80px 32px 48px;border-top:2px solid #262626;">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:48px 64px;align-items:start;">
+
+      <div>
+        <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#fff;">Bite App</span>
+        <div style="margin-top:18px;">
+          <img src="assets/biteapp-logo-tight.png" alt="Bite App" style="height:72px;width:auto;display:block;" />
+          <p style="margin:18px 0 0;font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;color:#B7B5B0;max-width:420px;">
+            Pedidos por QR directo desde la mesa.<br>Sin intermediarios. Sin errores. Más ventas.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#fff;">Conversa</span>
+        <ul style="list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;font-family:'Inter',sans-serif;font-size:15px;">
+          <li><a href="https://wa.me/56900000000" style="color:#B7B5B0;">WhatsApp →</a></li>
+          <li><a href="https://instagram.com/biteapp" style="color:#B7B5B0;">Instagram →</a></li>
+          <li><a href="mailto:contacto@biteapp.cl" style="color:#B7B5B0;">contacto@biteapp.cl</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span style="font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:#fff;">El producto</span>
+        <ul style="list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:10px;font-family:'Inter',sans-serif;font-size:15px;">
+          <li><a href="#nichos" style="color:#B7B5B0;">Para tu negocio</a></li>
+          <li><a href="#video" style="color:#B7B5B0;">Cómo funciona</a></li>
+          <li><a href="#demo" style="color:#B7B5B0;">Agenda una demo</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="max-width:1280px;margin:64px auto 0;padding-top:24px;border-top:1px solid #262626;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'Inter',sans-serif;font-size:12px;color:#6B6B6B;letter-spacing:0.04em;">
+      <span>© Bite App · Hecho en Santiago, Chile.</span>
+      <span>Los que avanzan no piden permiso.</span>
+    </div>
+  </footer>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    submitted: false,
+    errorMsg: null,
+    submitting: false,
+    heroStep: 'email',     // 'email' | 'options'   (kept name for compat; 'email' = initial CTA)
+    heroEmail: '',
+    nicho: 'restoran',     // 'restoran' | 'bar' | 'cerveceria' | 'cafeteria' | 'cowork'
+    heroPhraseIdx: 0,
+    heroPhraseAnimating: false,
+    mobileNavOpen: false,
+  };
+
+  _HERO_PHRASES = [
+    'El menú que vende por ti.',
+    'De la mesa al pedido, sin fricción.',
+    'Una experiencia lenta se olvida. Una fluida se recomienda.',
+    'Tu restaurante, trabajando a su máximo potencial.',
+  ];
+
+  _sendHeroIntent(intent) {
+    const email = (this.state.heroEmail || '').trim();
+    try {
+      const fd = new FormData();
+      if (email) fd.append('email', email);
+      fd.append('intent', intent);
+      fd.append('source', 'hero-bar');
+      fetch('https://formspree.io/f/mrewejnq', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd,
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  componentDidMount() {
+    // Fade-in on scroll. Initially hide only the elements that are below
+    // the viewport so above-the-fold content paints immediately.
+    const els = this.rootEl ? this.rootEl.querySelectorAll('[data-reveal]')
+                            : document.querySelectorAll('[data-reveal]');
+    const vh = window.innerHeight || 800;
+    const toReveal = [];
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top > vh * 0.85) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(28px)';
+        toReveal.push(el);
+      }
+    });
+    if (!('IntersectionObserver' in window)) {
+      toReveal.forEach((el) => { el.style.opacity = ''; el.style.transform = ''; });
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    toReveal.forEach((el) => io.observe(el));
+    this._io = io;
+
+    // Hero phrase rotation
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      this._phraseInterval = setInterval(() => {
+        // begin out-animation
+        this.setState({ heroPhraseAnimating: true });
+        this._phraseSwapTimeout = setTimeout(() => {
+          const next = (this.state.heroPhraseIdx + 1) % this._HERO_PHRASES.length;
+          this.setState({ heroPhraseIdx: next, heroPhraseAnimating: false });
+        }, 520);
+      }, 4000);
+    }
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._phraseInterval) clearInterval(this._phraseInterval);
+    if (this._phraseSwapTimeout) clearTimeout(this._phraseSwapTimeout);
+  }
+
+  renderVals() {
+    const nichos = {
+      restoran: {
+        i: 1, title: 'Restorán',
+        body: 'Cada mesa que espera es una venta que se pierde. Con Bite, el cliente escanea el QR, elige desde su celular y la cocina recibe sin errores. Tu equipo deja de correr tomando comandas y empieza a enfocarse en la experiencia. Restaurantes con pedido digital reportan entre un 20% y 30% más de ticket promedio frente al pedido tradicional.',
+        footnote: 'Fuente: QRCode.co.uk, QR Code Statistics for Restaurant Usage 2026.',
+      },
+      bar: {
+        i: 2, title: 'Bar',
+        body: 'En hora peak, el bartender no da abasto. Los clientes se cansan de esperar y piden menos rondas. Con Bite, cada mesa pide directo desde el celular sin pasar por el mesón. The Patch Brewery redujo sus tiempos de espera de 40 minutos a menos de 1 minuto implementando pedido QR en mesa — y sus ventas por ronda aumentaron de inmediato.',
+        footnote: 'Fuente: The Patch Brewery Case Study, GoTab 2026.',
+      },
+      cerveceria: {
+        i: 3, title: 'Cervecería',
+        body: 'El cliente quiere otra. No esperes a que lo grite. Cuando pedir una ronda toma 10 segundos en vez de 10 minutos, los clientes piden más. Con el QR en la mesa, capturas cada venta en el momento exacto en que el cliente quiere otra cerveza. Plataformas de pedido QR en cervecerías reportan en promedio un 37% de aumento en el tamaño del tab por mesa.',
+        footnote: 'Fuente: Arryved OpenTab, datos de plataforma 2025.',
+      },
+      cafeteria: {
+        i: 4, title: 'Cafetería',
+        body: 'El pedido digital no es el futuro. Ya es el estándar. McDonald\u2019s implementó kioscos digitales en más de 20.000 locales y reportó que el tamaño promedio de los pedidos subió un 20% y el valor promedio un 30%. El motivo es simple: cuando el cliente pide sin presión social, sin apuro y con fotos del menú, pide más y mejor. En Chile, cafeterías premium como the coffee. \u30B6\u30FB\u30B3\u30FC\u30D2\u30FC ya migraron al pedido digital — porque entendieron que la experiencia de pedir importa tanto como el café. Con Bite, el menú QR en tu mesa sugiere el acompañamiento, el tamaño grande o el postre. Sin que nadie tenga que recordarlo.',
+        footnote: 'Fuentes: Wavetec / 247Wallst (McDonald\u2019s kioscos); the coffee. opera con modelo de pedido digital integrado en sus locales en Chile.',
+      },
+      cowork: {
+        i: 5, title: 'Cowork',
+        body: 'Tus usuarios quieren café, snack y almuerzo sin interrumpir su trabajo. Cada vez que tienen que levantarse a pedir, pierdes una venta y ellos pierden concentración. Con Bite, piden desde su puesto, tú atiendes sin perder el ritmo, y el menú digital sugiere acompañamientos que el papel nunca mostró.',
+        footnote: null,
+      },
+    };
+    const order = ['restoran', 'bar', 'cerveceria', 'cafeteria', 'cowork'];
+    const cur = nichos[this.state.nicho] || nichos.restoran;
+    const baseBtn = "appearance:none;border:0;background:transparent;cursor:pointer;font-family:'Anton','Archivo Black',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(16px,1.5vw,22px);letter-spacing:0.005em;line-height:1;padding:18px 22px;border-right:1px solid #E4E1DB;transition:background 120ms cubic-bezier(.2,.8,.2,1), color 120ms;white-space:nowrap;";
+    const btnFor = (key) => {
+      const active = this.state.nicho === key;
+      return baseBtn + (active
+        ? 'color:#fff;background:#E63016;'
+        : 'color:#141414;background:#fff;');
+    };
+    const setNicho = (k) => () => this.setState({ nicho: k });
+    const stepNicho = (dir) => () => {
+      const idx = order.indexOf(this.state.nicho);
+      const next = (idx + dir + order.length) % order.length;
+      this.setState({ nicho: order[next] });
+    };
+
+    return {
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      hasError: !!this.state.errorMsg,
+      submitting: this.state.submitting,
+      submitLabel: this.state.submitting ? 'Enviando…' : 'Quiero la demo →',
+
+      // Nav (sticky + mobile hamburger)
+      mobileNavOpen: this.state.mobileNavOpen,
+      mobileNavClosed: !this.state.mobileNavOpen,
+      mobileNavMaxH: this.state.mobileNavOpen ? '420px' : '0px',
+      burgerTopT: this.state.mobileNavOpen ? 'translateY(7px) rotate(45deg)' : 'translateY(0) rotate(0)',
+      burgerMidO: this.state.mobileNavOpen ? '0' : '1',
+      burgerBotT: this.state.mobileNavOpen ? 'translateY(-7px) rotate(-45deg)' : 'translateY(0) rotate(0)',
+      navToggle: () => this.setState({ mobileNavOpen: !this.state.mobileNavOpen }),
+      navClose: () => { if (this.state.mobileNavOpen) this.setState({ mobileNavOpen: false }); },
+
+      // Hero rotating phrase
+      heroPhrase: this._HERO_PHRASES[this.state.heroPhraseIdx],
+      heroPhraseIndex: this.state.heroPhraseIdx,
+      heroPhraseOpacity: this.state.heroPhraseAnimating ? '0' : '1',
+      heroPhraseY: this.state.heroPhraseAnimating ? '-18px' : '0px',
+
+      // Hero CTA → options
+      heroStepEmail: this.state.heroStep === 'email',
+      heroStepOptions: this.state.heroStep === 'options',
+      heroOpenOptions: () => this.setState({ heroStep: 'options' }),
+      heroOptionsBack: () => this.setState({ heroStep: 'email' }),
+      heroIntentContratar: (e) => { if (e && e.preventDefault) e.preventDefault(); this._sendHeroIntent('contratar'); },
+      heroIntentMirando:   (e) => { if (e && e.preventDefault) e.preventDefault(); this._sendHeroIntent('mirando'); },
+      heroIntentCliente:   (e) => { if (e && e.preventDefault) e.preventDefault(); this._sendHeroIntent('cliente'); },
+
+      // Nichos
+      nichoIsRestoran:   this.state.nicho === 'restoran',
+      nichoIsBar:        this.state.nicho === 'bar',
+      nichoIsCerveceria: this.state.nicho === 'cerveceria',
+      nichoIsCafeteria:  this.state.nicho === 'cafeteria',
+      nichoIsCowork:     this.state.nicho === 'cowork',
+      nichoSetRestoran:   setNicho('restoran'),
+      nichoSetBar:        setNicho('bar'),
+      nichoSetCerveceria: setNicho('cerveceria'),
+      nichoSetCafeteria:  setNicho('cafeteria'),
+      nichoSetCowork:     setNicho('cowork'),
+      nichoBtnRestoran:   btnFor('restoran'),
+      nichoBtnBar:        btnFor('bar'),
+      nichoBtnCerveceria: btnFor('cerveceria'),
+      nichoBtnCafeteria:  btnFor('cafeteria'),
+      nichoBtnCowork:     btnFor('cowork'),
+      nichoPrev: stepNicho(-1),
+      nichoNext: stepNicho(1),
+      nichoIndexLabel: String(cur.i).padStart(2, '0'),
+      nichoTitle: cur.title,
+      nichoBody: cur.body,
+      nichoHasFootnote: !!cur.footnote,
+      nichoFootnote: cur.footnote || '',
+      submit: async (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (this.state.submitting) return;
+        const form = e && e.target;
+        const data = form ? new FormData(form) : new FormData();
+        this.setState({ submitting: true, errorMsg: null });
+        try {
+          const r = await fetch('https://formspree.io/f/mrewejnq', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: data,
+          });
+          if (r.ok) {
+            this.setState({ submitted: true, submitting: false, errorMsg: null });
+            if (form && form.reset) try { form.reset(); } catch (_) {}
+          } else {
+            let msg = 'error';
+            try {
+              const j = await r.json();
+              if (j && j.errors && j.errors.length) msg = j.errors.map((x) => x.message).join(' · ');
+            } catch (_) {}
+            this.setState({ submitting: false, errorMsg: msg });
+          }
+        } catch (_) {
+          this.setState({ submitting: false, errorMsg: 'network' });
+        }
+      },
+      reset: () => this.setState({ submitted: false, errorMsg: null, submitting: false }),
+    };
+  }
+}
+</script>
 </body>
 </html>
